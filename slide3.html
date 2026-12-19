@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nrityagram - Slide 3</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        html, body { margin: 0; height: 100%; background: #0b0b0b; color: #fff; font-family: 'Inter', sans-serif; }
+        .serif { font-family: 'Crimson Pro', serif; }
+        .playfair { font-family: 'Playfair Display', serif; }
+        #viewport { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        #frame { position: relative; box-shadow: 0 10px 60px rgba(0,0,0,.6); }
+        /* The slide is always laid out at 1920x1080, then scaled to fit the window. */
+        .slide { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; overflow: hidden; background: #050505; transform-origin: top left; }
+        .slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .num-btn { min-width: 36px; height: 36px; padding: 0 10px; border-radius: 6px; font-size: 14px; color: #a3a3a3; border: 1px solid transparent; transition: all .15s; }
+        .num-btn:hover { color: #fff; background: #1f1f1f; }
+        .num-btn.active { color: #000; background: #fff; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 left-0 right-0 h-16 z-50 flex items-center justify-between px-6 bg-[#111] border-b border-neutral-800">
+        <div class="text-sm tracking-[0.2em] uppercase serif text-neutral-300 w-64 whitespace-nowrap">Nrityagram Deck</div>
+        <nav id="slide-nav" class="flex items-center gap-1" aria-label="Slides"></nav>
+        <div class="w-64 flex justify-end">
+            <button id="download" class="flex items-center gap-2 px-4 h-9 rounded-md bg-white text-black text-xs tracking-widest uppercase font-semibold hover:bg-neutral-200 transition-colors">
+                Download PNG
+            </button>
+        </div>
+    </header>
+
+    <main id="viewport">
+        <div id="frame"></div>
+    </main>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-md bg-red-900 text-sm max-w-xl text-center"></div>
+
+    <script>
+        /* ------------------------------------------------------------------
+           SLIDES: add one object per slide.
+           image   - path to the background image (keep it next to this file)
+           title   - main quote, use "\n" for a line break
+           subtitle- second line (rendered in italics)
+           ------------------------------------------------------------------ */
+        const SLIDES = [
+            {
+                image: 'slide3-bg.jpg',
+                title: 'Nrityagram is',
+                subtitle: 'Living Dance'
+            }
+        ];
+
+        const W = 1920, H = 1080;
+        const frame = document.getElementById('frame');
+        const nav = document.getElementById('slide-nav');
+        let current = 0;
+
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        const lines = s => esc(s).split('\n').join('<br>');
+
+        function slideHTML(s) {
+            return `
+            <div class="slide">
+                <div class="slide-bg" style="background-image:url('${esc(s.image)}')"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.1) 100%);"></div>
+                <div style="position:absolute;top:96px;left:0;right:0;text-align:center;">
+                    <h1 class="playfair" style="margin:0;font-weight:400;font-size:100px;line-height:1.15;">${lines(s.title)}</h1>
+                    <p class="playfair" style="margin:0;font-weight:400;font-style:italic;font-size:140px;line-height:1.15;">${lines(s.subtitle)}</p>
+                </div>
+            </div>`;
+        }
+
+        function fit() {
+            const vp = document.getElementById('viewport');
+            const scale = Math.min((vp.clientWidth - 48) / W, (vp.clientHeight - 48) / H);
+            frame.style.width = W * scale + 'px';
+            frame.style.height = H * scale + 'px';
+            const slide = frame.firstElementChild;
+            if (slide) slide.style.transform = `scale(${scale})`;
+        }
+
+        function show(i) {
+            current = (i + SLIDES.length) % SLIDES.length;
+            frame.innerHTML = slideHTML(SLIDES[current]);
+            nav.querySelectorAll('button').forEach((b, n) => b.classList.toggle('active', n === current));
+                        fit();
+        }
+
+        SLIDES.forEach((_, i) => {
+            const b = document.createElement('button');
+            b.className = 'num-btn';
+            b.textContent = 3;
+            b.setAttribute('aria-label', 'Slide 3');
+            b.onclick = () => show(i);
+            nav.appendChild(b);
+        });
+
+        window.addEventListener('resize', fit);
+        window.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') show(current + 1);
+            if (e.key === 'ArrowLeft') show(current - 1);
+        });
+
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 8000);
+        }
+
+        const SLIDE_CSS = `*{box-sizing:border-box}.serif{font-family:'Crimson Pro',serif}.playfair{font-family:'Playfair Display',serif}.slide{position:absolute;top:0;left:0;width:1920px;height:1080px;overflow:hidden;background:#050505;color:#fff;font-family:Inter,sans-serif}.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}`;
+        let fontCSSCache = null;
+
+        const blobToDataURL = blob => new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = rej;
+            r.readAsDataURL(blob);
+        });
+        const urlToDataURL = async url => {
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error('Could not load ' + url);
+            return blobToDataURL(await resp.blob());
+        };
+
+        // An SVG drawn as an image can't load external files, so the fonts
+        // (latin subset of Playfair Display + Crimson Pro) are embedded as data URIs.
+        async function embeddedFontCSS() {
+            if (fontCSSCache) return fontCSSCache;
+            const link = document.querySelector('link[href*="fonts.googleapis.com"]');
+            const css = await (await fetch(link.href)).text();
+            const blocks = css.split(/(?=\/\*\s[\w-]+\s\*\/)/)
+                .filter(b => b.startsWith('/* latin */') && /Playfair Display|Crimson Pro/.test(b));
+            const out = [];
+            for (const b of blocks) {
+                const m = b.match(/url\((https:[^)]+)\)/);
+                out.push(m ? b.replace(m[1], await urlToDataURL(m[1])) : b);
+            }
+            return (fontCSSCache = out.join('\n'));
+        }
+
+        document.getElementById('download').onclick = async () => {
+            const btn = document.getElementById('download');
+            btn.disabled = true;
+            btn.style.opacity = .6;
+            try {
+                const s = SLIDES[current];
+                const [fonts, bg] = await Promise.all([embeddedFontCSS(), urlToDataURL(new URL(s.image, location.href))]);
+                // Serialize to XML so the browser's own layout engine can render it inside an SVG.
+                const tmp = document.createElement('div');
+                tmp.innerHTML = slideHTML({ ...s, image: bg });
+                const slideNode = tmp.firstElementChild;
+                slideNode.style.transform = 'none';
+                const xhtml = new XMLSerializer().serializeToString(slideNode);
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">` +
+                    `<foreignObject x="0" y="0" width="${W}" height="${H}">` +
+                    `<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${W}px;height:${H}px;">` +
+                    `<style>${fonts}\n${SLIDE_CSS}</style>${xhtml}</div></foreignObject></svg>`;
+                const img = new Image();
+                await new Promise((res, rej) => {
+                    img.onload = res;
+                    img.onerror = () => rej(new Error('SVG render failed'));
+                    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+                });
+                await new Promise(r => setTimeout(r, 200)); // let embedded fonts settle
+                const canvas = document.createElement('canvas');
+                canvas.width = W;
+                canvas.height = H;
+                canvas.getContext('2d').drawImage(img, 0, 0, W, H);
+                const a = document.createElement('a');
+                a.download = 'slide-3.png';
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+            } catch (err) {
+                console.error(err);
+                toast('Download failed. If you opened this file directly, serve the folder instead: run "python3 -m http.server" in it and open http://localhost:8000/' + location.pathname.split('/').pop());
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = 1;
+            }
+        };
+
+        const start = parseInt(location.hash.slice(1), 10);
+        show(start >= 1 && start <= SLIDES.length ? start - 1 : 0);
+        document.fonts.ready.then(fit);
+    </script>
+</body>
+</html>
