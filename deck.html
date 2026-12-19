@@ -118,7 +118,7 @@
             </div>`;
             if (s.layout === 'ecology') return `
             <div class="slide ivory">
-                <div class="slide-bg" style="background-image:url('${esc(s.image)}')"></div>
+                <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-position:center -270px;"></div>
                 <div style="position:absolute;inset:0;background:rgba(0,0,0,.38);"></div>
                 <p class="cormorant" style="position:absolute;top:149px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-style:italic;font-size:42px;line-height:56px;letter-spacing:.1em;">${esc(s.kicker)}</p>
                 <h1 class="playfair" style="position:absolute;top:251px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:84px;line-height:93px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
