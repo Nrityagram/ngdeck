@@ -241,13 +241,13 @@
             </div>`;
             if (s.layout === 'sidebar') return `
             <div class="slide ivory">
-                <div style="position:absolute;left:0;top:0;width:580px;height:1080px;overflow:hidden;">
+                <div style="position:absolute;left:0;top:0;width:618px;height:1080px;overflow:hidden;">
                     <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1134px;background-position:-385px -54px;"></div>
                 </div>
-                <div style="position:absolute;left:1300px;top:0;width:620px;height:1080px;overflow:hidden;">
-                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1134px;background-position:-1382px -54px;"></div>
+                <div style="position:absolute;left:1262px;top:0;width:658px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1134px;background-position:-1344px -54px;"></div>
                 </div>
-                <div style="position:absolute;left:580px;top:0;width:720px;height:1080px;background:#a11301;">
+                <div style="position:absolute;left:618px;top:0;width:644px;height:1080px;background:#a11301;">
                     <h1 class="playfair" style="position:absolute;left:0;right:0;top:100px;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;white-space:nowrap;">${esc(s.title)}</h1>
                     <div class="cormorant" style="position:absolute;left:0;right:0;top:253px;text-align:center;font-weight:400;font-size:42px;line-height:59px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:50px;"></span>${s.lines2.map(l => esc(l)).join('<br>')}</div>
                     <p class="cormorant" style="position:absolute;left:0;right:0;bottom:56px;margin:0;text-align:center;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
