@@ -148,6 +148,24 @@
             },
             {
                 label: '9B',
+                layout: 'mosaic',
+                image: 'slide9a-bg.webp',
+                image2: 'slide9b-bg.webp',
+                title: 'Learning extends',
+                titleItalic: 'beyond the classroom.',
+                lines: [
+                    'Students learn by observing',
+                    'absorbing, and sharing',
+                    'in the daily life of the Guru.'
+                ],
+                lines2: [
+                    'Through practice, reflection',
+                    'and quiet discipline.'
+                ],
+                eyebrow: 'Transmission'
+            },
+            {
+                label: '9C',
                 layout: 'diptych',
                 image: 'slide9a-bg.webp',
                 image2: 'slide9b-bg.webp',
@@ -199,6 +217,25 @@
                 <div class="cormorant" style="position:absolute;top:268px;left:0;right:0;text-align:center;font-weight:400;font-size:54px;line-height:67px;letter-spacing:.08em;white-space:nowrap;${s.textShadow ? 'text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.35);' : ''}">${s.lines.map((l, i) => i >= (s.italicFrom ?? Infinity) ? `<span style="font-style:italic;">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;">
                     <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                </div>
+            </div>`;
+            if (s.layout === 'mosaic') return `
+            <div class="slide" style="background:#1a0a0a;color:#2a1208;">
+                <div style="position:absolute;left:0;top:0;width:637px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1080px;background-position:-66px 0;"></div>
+                </div>
+                <div style="position:absolute;left:1283px;top:0;width:637px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image2)}');background-size:auto 1080px;background-position:-279px 0;"></div>
+                </div>
+                <div style="position:absolute;left:645px;top:0;width:630px;height:258px;background:#a11301;color:#F6EEDC;display:flex;align-items:center;justify-content:center;">
+                    <h1 class="playfair" style="margin:0;text-align:center;font-weight:400;font-size:64px;line-height:78px;white-space:nowrap;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
+                </div>
+                <div style="position:absolute;left:645px;top:266px;width:630px;height:300px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:1418px 1890px;background-position:-576px -407px;"></div>
+                </div>
+                <div style="position:absolute;left:645px;top:574px;width:630px;height:506px;background:#e8a317;">
+                    <div class="cormorant" style="position:absolute;top:44px;left:0;right:0;text-align:center;font-weight:500;font-size:40px;line-height:55px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:12px;"></span><span style="font-style:italic;">${s.lines2.map(l => esc(l)).join('<br>')}</span></div>
+                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font-weight:500;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'triptych') return `
