@@ -120,12 +120,12 @@
             </div>`;
             if (s.layout === 'ecology') return `
             <div class="slide ivory">
-                <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-position:center -270px;"></div>
+                <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-position:center -330px;"></div>
                 <div style="position:absolute;inset:0;background:rgba(0,0,0,.38);"></div>
-                <p class="playfair" style="position:absolute;top:120px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:84px;line-height:93px;letter-spacing:.02em;white-space:nowrap;">${esc(s.kicker)}</p>
-                <h1 class="playfair" style="position:absolute;top:253px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:71px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
-                <div style="position:absolute;top:445px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
-                <div class="cormorant" style="position:absolute;top:494px;left:0;right:0;text-align:center;font-weight:400;font-size:44px;line-height:62px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
+                <p class="playfair" style="position:absolute;top:47px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;letter-spacing:.02em;white-space:nowrap;">${esc(s.kicker)}</p>
+                <h1 class="playfair" style="position:absolute;top:170px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:71px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
+                <div style="position:absolute;top:362px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
+                <div class="cormorant" style="position:absolute;top:411px;left:0;right:0;text-align:center;font-weight:400;font-size:44px;line-height:62px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
                     <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
                 </div>
@@ -133,10 +133,10 @@
             if (s.layout === 'verse') return `
             <div class="slide ivory">
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}'),linear-gradient(to right,rgb(1,25,61) 0%,rgb(0,39,80) 25%,rgb(0,43,82) 50%,rgb(0,44,81) 75%,rgb(0,29,63) 100%);background-size:1920px auto,100% 100%;background-position:0 17px,0 0;"></div>
-                <div style="position:absolute;top:67px;left:0;right:0;text-align:center;">
+                <div style="position:absolute;top:47px;left:0;right:0;text-align:center;">
                     <h1 class="playfair" style="margin:0;font-weight:400;font-size:76px;line-height:83px;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
                 </div>
-                <div class="cormorant" style="position:absolute;top:288px;left:0;right:0;text-align:center;font-weight:400;font-size:54px;line-height:67px;letter-spacing:.08em;color:rgba(246,238,220,.92);">
+                <div class="cormorant" style="position:absolute;top:268px;left:0;right:0;text-align:center;font-weight:400;font-size:54px;line-height:67px;letter-spacing:.08em;color:rgba(246,238,220,.92);">
                     ${s.lines.map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.italicLine)}</span>
                 </div>
             </div>`;
@@ -151,7 +151,7 @@
             <div class="slide ivory">
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}')"></div>
                 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.1) 100%);"></div>
-                <div style="position:absolute;top:96px;left:0;right:0;text-align:center;">
+                <div style="position:absolute;top:38px;left:0;right:0;text-align:center;">
                     <h1 class="playfair" style="margin:0;font-weight:400;font-size:100px;line-height:1.15;">${lines(s.title)}</h1>
                     <p class="playfair" style="margin:0;font-weight:400;font-style:italic;font-size:140px;line-height:1.15;">${lines(s.subtitle)}</p>
                 </div>
@@ -164,7 +164,7 @@
                     <p class="cormorant" style="margin:28px 0 0;font-weight:400;font-style:italic;font-size:54px;line-height:1.35;opacity:.9;">${lines(s.subtitle)}</p>
                 </div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="serif" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
         }
