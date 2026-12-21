@@ -131,7 +131,7 @@
             },
             {
                 label: '8B',
-                layout: 'blocks',
+                layout: 'sidebar',
                 image: 'slide8-bg.webp',
                 title: 'At Nrityagram',
                 lines: [
@@ -142,8 +142,9 @@
                 ],
                 lines2: [
                     'Rigorous training, theory,',
-                    'and daily practice unfold in',
-                    'a continuous rhythm of learning.'
+                    'and daily practice unfold',
+                    'in a continuous rhythm',
+                    'of learning.'
                 ],
                 eyebrow: 'A Shared Practice'
             },
@@ -238,6 +239,20 @@
                     <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
+            if (s.layout === 'sidebar') return `
+            <div class="slide ivory">
+                <div style="position:absolute;left:0;top:0;width:580px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1134px;background-position:-385px -54px;"></div>
+                </div>
+                <div style="position:absolute;left:1300px;top:0;width:620px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1134px;background-position:-1382px -54px;"></div>
+                </div>
+                <div style="position:absolute;left:580px;top:0;width:720px;height:1080px;background:#a11301;">
+                    <h1 class="playfair" style="position:absolute;left:0;right:0;top:100px;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;white-space:nowrap;">${esc(s.title)}</h1>
+                    <div class="cormorant" style="position:absolute;left:0;right:0;top:253px;text-align:center;font-weight:400;font-size:42px;line-height:59px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:50px;"></span>${s.lines2.map(l => esc(l)).join('<br>')}</div>
+                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:56px;margin:0;text-align:center;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
+                </div>
+            </div>`;
             if (s.layout === 'blocks') return `
             <div class="slide ivory">
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-position:center 100px;"></div>
@@ -256,19 +271,19 @@
             </div>`;
             if (s.layout === 'mosaic') return `
             <div class="slide" style="background:#1a0a0a;color:#2a1208;">
-                <div style="position:absolute;left:0;top:0;width:637px;height:1080px;overflow:hidden;">
+                <div style="position:absolute;left:0;top:0;width:639px;height:1080px;overflow:hidden;">
                     <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:auto 1080px;background-position:-66px 0;"></div>
                 </div>
-                <div style="position:absolute;left:1283px;top:0;width:637px;height:1080px;overflow:hidden;">
-                    <div class="slide-bg" style="background-image:url('${esc(s.image2)}');background-size:auto 1080px;background-position:-279px 0;"></div>
+                <div style="position:absolute;left:1281px;top:0;width:639px;height:1080px;overflow:hidden;">
+                    <div class="slide-bg" style="background-image:url('${esc(s.image2)}');background-size:auto 1080px;background-position:-277px 0;"></div>
                 </div>
                 <div style="position:absolute;left:645px;top:0;width:630px;height:258px;background:#a11301;color:#F6EEDC;display:flex;align-items:center;justify-content:center;">
                     <h1 class="playfair" style="margin:0;text-align:center;font-weight:400;font-size:64px;line-height:78px;white-space:nowrap;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
                 </div>
-                <div style="position:absolute;left:645px;top:266px;width:630px;height:300px;overflow:hidden;">
+                <div style="position:absolute;left:645px;top:264px;width:630px;height:300px;overflow:hidden;">
                     <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:1418px 1890px;background-position:-576px -407px;"></div>
                 </div>
-                <div style="position:absolute;left:645px;top:574px;width:630px;height:506px;background:#e8a317;">
+                <div style="position:absolute;left:645px;top:570px;width:630px;height:510px;background:#e8a317;">
                     <div class="cormorant" style="position:absolute;top:44px;left:0;right:0;text-align:center;font-weight:500;font-size:40px;line-height:55px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:12px;"></span><span style="font-style:italic;">${s.lines2.map(l => esc(l)).join('<br>')}</span></div>
                     <p class="cormorant" style="position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font-weight:500;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
                 </div>
@@ -277,7 +292,7 @@
             <div class="slide ivory" style="background:#a11301;">
                 <div class="slide-bg" style="right:auto;width:630px;background-image:url('${esc(s.image)}');background-position:calc(45% + 15px) center;"></div>
                 <div class="slide-bg" style="left:auto;width:630px;background-image:url('${esc(s.image2)}');background-position:calc(50% - 125px) center;"></div>
-                <h1 class="playfair" style="position:absolute;top:45px;left:630px;width:660px;margin:0;text-align:center;font-weight:400;font-size:66px;line-height:80px;white-space:nowrap;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
+                <h1 class="playfair" style="position:absolute;top:45px;left:630px;width:660px;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:78px;white-space:nowrap;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
                 <div class="cormorant" style="position:absolute;top:255px;left:630px;width:660px;text-align:center;font-weight:400;font-size:42px;line-height:58px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map((l, i) => i >= (s.italicFrom ?? Infinity) ? `<span style="font-style:italic;">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
                 <div style="position:absolute;left:630px;width:660px;bottom:28px;display:flex;flex-direction:column;align-items:center;">
                     <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
