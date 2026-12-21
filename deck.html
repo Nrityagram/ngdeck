@@ -38,6 +38,8 @@
         <div id="frame"></div>
     </main>
 
+    <div id="font-tip" class="fixed z-[60] hidden pointer-events-none px-3 py-2 rounded-md bg-black/90 border border-neutral-700 text-xs leading-snug text-neutral-100 shadow-lg whitespace-nowrap"></div>
+
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-3 rounded-md bg-red-900 text-sm max-w-xl text-center"></div>
 
     <script>
@@ -114,19 +116,18 @@
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');${s.bgSize ? `background-size:${s.bgSize};` : ''}${s.bgPosition ? `background-position:${s.bgPosition};` : ''}"></div>
                 <h1 class="playfair" style="position:absolute;left:128px;top:327px;margin:0;font-weight:400;font-style:italic;font-size:90px;line-height:99px;letter-spacing:.02em;white-space:nowrap;color:rgba(246,238,220,.88);">${lines(s.title)}</h1>
                 <div style="position:absolute;left:128px;top:676px;width:568px;height:1px;background:rgba(255,255,255,.22);"></div>
-                <p class="serif" style="position:absolute;left:128px;top:701px;margin:0;font-weight:250;font-size:38px;line-height:44px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:rgba(246,238,220,.8);">${esc(s.eyebrow)}</p>
+                <p class="cormorant" style="position:absolute;left:128px;top:701px;margin:0;font-weight:400;font-size:38px;line-height:44px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:rgba(246,238,220,.8);">${esc(s.eyebrow)}</p>
             </div>`;
             if (s.layout === 'ecology') return `
             <div class="slide ivory">
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-position:center -270px;"></div>
                 <div style="position:absolute;inset:0;background:rgba(0,0,0,.38);"></div>
-                <p class="cormorant" style="position:absolute;top:149px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-style:italic;font-size:42px;line-height:56px;letter-spacing:.1em;">${esc(s.kicker)}</p>
-                <h1 class="playfair" style="position:absolute;top:251px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:84px;line-height:93px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
-                <div style="position:absolute;top:493px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
-                <div class="cormorant" style="position:absolute;top:542px;left:0;right:0;text-align:center;font-weight:400;font-size:44px;line-height:62px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
+                <p class="playfair" style="position:absolute;top:120px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:84px;line-height:93px;letter-spacing:.02em;white-space:nowrap;">${esc(s.kicker)}</p>
+                <h1 class="playfair" style="position:absolute;top:253px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:71px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
+                <div style="position:absolute;top:445px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
+                <div class="cormorant" style="position:absolute;top:494px;left:0;right:0;text-align:center;font-weight:400;font-size:44px;line-height:62px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:22px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
-                    <div style="width:384px;height:2px;background:linear-gradient(to right,transparent,rgba(255,255,255,.85),transparent);"></div>
+                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'verse') return `
@@ -144,7 +145,7 @@
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:2128px 1596px;background-position:138px -398px;"></div>
                 <div style="position:absolute;left:0;top:0;bottom:0;width:320px;background:linear-gradient(to right,#050505 0,#050505 138px,rgba(5,5,5,0) 100%);"></div>
                 <img src="${esc(s.logo)}" alt="Nrityagram" style="position:absolute;left:149px;top:347px;width:438px;height:312px;" />
-                <p class="serif" style="position:absolute;left:199px;width:438px;top:690px;margin:0;text-align:left;font-weight:400;font-size:44px;line-height:50px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;">${esc(s.eyebrow)}</p>
+                <p class="cormorant" style="position:absolute;left:199px;width:438px;top:690px;margin:0;text-align:left;font-weight:400;font-size:40px;line-height:46px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;">${esc(s.eyebrow)}</p>
             </div>`;
             if (s.layout === 'statement') return `
             <div class="slide ivory">
@@ -163,8 +164,7 @@
                     <p class="cormorant" style="margin:28px 0 0;font-weight:400;font-style:italic;font-size:54px;line-height:1.35;opacity:.9;">${lines(s.subtitle)}</p>
                 </div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="serif" style="margin:0;font-style:italic;font-size:22px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
-                    <div style="width:384px;height:2px;background:linear-gradient(to right,transparent,rgba(255,255,255,.85),transparent);"></div>
+                    <p class="serif" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
         }
@@ -200,6 +200,39 @@
             if (e.key === 'ArrowRight') show(current + 1);
             if (e.key === 'ArrowLeft') show(current - 1);
         });
+
+        // Hover tooltip (preview only, never part of the exported PNG):
+        // shows the font family and size of the text under the pointer.
+        const tip = document.getElementById('font-tip');
+
+        function textUnderPointer(x, y) {
+            let el = document.elementFromPoint(x, y);
+            while (el && el !== frame) {
+                for (const node of el.childNodes) {
+                    if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    for (const r of range.getClientRects()) {
+                        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return el;
+                    }
+                }
+                el = el.parentElement;
+            }
+            return null;
+        }
+
+        frame.addEventListener('mousemove', e => {
+            const el = textUnderPointer(e.clientX, e.clientY);
+            if (!el) { tip.classList.add('hidden'); return; }
+            const cs = getComputedStyle(el);
+            const family = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+            tip.textContent = `${family} \u00b7 ${Math.round(parseFloat(cs.fontSize))}px${cs.fontStyle === 'italic' ? ' \u00b7 italic' : ''}`;
+            tip.classList.remove('hidden');
+            const w = tip.offsetWidth, h = tip.offsetHeight;
+            tip.style.left = Math.min(e.clientX + 16, innerWidth - w - 8) + 'px';
+            tip.style.top = Math.min(e.clientY + 16, innerHeight - h - 8) + 'px';
+        });
+        frame.addEventListener('mouseleave', () => tip.classList.add('hidden'));
 
         function toast(msg) {
             const t = document.getElementById('toast');
