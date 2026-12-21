@@ -129,6 +129,7 @@
                 eyebrow: 'A Shared Practice'
             },
             {
+                label: '9A',
                 layout: 'triptych',
                 image: 'slide9a-bg.webp',
                 image2: 'slide9b-bg.webp',
@@ -146,6 +147,7 @@
                 eyebrow: 'Transmission'
             },
             {
+                label: '9B',
                 layout: 'diptych',
                 image: 'slide9a-bg.webp',
                 image2: 'slide9b-bg.webp',
@@ -166,6 +168,10 @@
                 eyebrow: 'Transmission'
             }
         ];
+
+        // Display name for each slide (header button, URL hash, download file names).
+        // Use the optional `label` on a slide to override its number, e.g. '9A'.
+        const labelOf = i => String(SLIDES[i].label ?? i + 1);
 
         const W = 1920, H = 1080;
         const frame = document.getElementById('frame');
@@ -281,15 +287,15 @@
             current = (i + SLIDES.length) % SLIDES.length;
             frame.innerHTML = slideHTML(SLIDES[current]);
             nav.querySelectorAll('button').forEach((b, n) => b.classList.toggle('active', n === current));
-            history.replaceState(null, '', '#' + (current + 1));
+            history.replaceState(null, '', '#' + labelOf(current));
             fit();
         }
 
         SLIDES.forEach((_, i) => {
             const b = document.createElement('button');
             b.className = 'num-btn';
-            b.textContent = i + 1;
-            b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            b.textContent = labelOf(i);
+            b.setAttribute('aria-label', 'Go to slide ' + labelOf(i));
             b.onclick = () => show(i);
             nav.appendChild(b);
         });
@@ -422,7 +428,7 @@
 
         exportButton('download', async canvas => {
             const a = document.createElement('a');
-            a.download = `slide-${current + 1}.png`;
+            a.download = `slide-${labelOf(current)}.png`;
             a.href = canvas.toDataURL('image/png');
             a.click();
         });
@@ -433,11 +439,12 @@
             pptx.layout = 'LAYOUT_WIDE'; // 13.33in x 7.5in
             const slide = pptx.addSlide();
             slide.addImage({ data: canvas.toDataURL('image/png'), x: 0, y: 0, w: 13.333, h: 7.5 });
-            await pptx.writeFile({ fileName: `slide-${current + 1}.pptx` });
+            await pptx.writeFile({ fileName: `slide-${labelOf(current)}.pptx` });
         });
 
-        const start = parseInt(location.hash.slice(1), 10);
-        show(start >= 1 && start <= SLIDES.length ? start - 1 : 0);
+        const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+        const startIndex = SLIDES.findIndex((_, i) => labelOf(i).toLowerCase() === wanted);
+        show(startIndex >= 0 ? startIndex : 0);
         document.fonts.ready.then(fit);
     </script>
 </body>
