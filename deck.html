@@ -378,7 +378,7 @@
         }
 
         // Renders the current slide to a 1920x1080 canvas using the browser's own text layout.
-        async function renderSlideCanvas() {
+        async function renderSlideCanvas({ hideText = false } = {}) {
             const s = SLIDES[current];
             const [fonts, bg, logo, bg2] = await Promise.all([
                 embeddedFontCSS(),
@@ -395,7 +395,7 @@
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">` +
                 `<foreignObject x="0" y="0" width="${W}" height="${H}">` +
                 `<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${W}px;height:${H}px;">` +
-                `<style>${fonts}\n${SLIDE_CSS}</style>${xhtml}</div></foreignObject></svg>`;
+                `<style>${fonts}\n${SLIDE_CSS}${hideText ? '.slide h1,.slide p,.slide .cormorant{visibility:hidden!important}' : ''}</style>${xhtml}</div></foreignObject></svg>`;
             const img = new Image();
             await new Promise((res, rej) => {
                 img.onload = res;
@@ -410,13 +410,13 @@
             return canvas;
         }
 
-        function exportButton(id, work) {
+        function exportButton(id, work, renderOpts) {
             const btn = document.getElementById(id);
             btn.onclick = async () => {
                 const buttons = document.querySelectorAll('#download, #download-ppt');
                 buttons.forEach(b => { b.disabled = true; b.style.opacity = .6; });
                 try {
-                    await work(await renderSlideCanvas());
+                    await work(await renderSlideCanvas(renderOpts));
                 } catch (err) {
                     console.error(err);
                     toast('Download failed. If you opened this file directly, serve the folder instead: run "python3 -m http.server" in it and open http://localhost:8000/' + location.pathname.split('/').pop());
@@ -433,14 +433,92 @@
             a.click();
         });
 
-        // One 16:9 PowerPoint slide with the rendered slide as a full-bleed picture.
+        // Reads every text block of the slide (position, font, colour, runs) from an
+        // unscaled off-screen copy, so PowerPoint can get real, editable text boxes.
+        function extractTextBoxes(s) {
+            const host = document.createElement('div');
+            host.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;height:${H}px;`;
+            host.innerHTML = slideHTML(s);
+            document.body.appendChild(host);
+            const slideEl = host.firstElementChild;
+            const PT = 0.5, IN = W / 13.333; // 1920px slide = 960pt = 13.333in
+            const parse = c => {
+                const m = c.match(/[\d.]+/g).map(Number);
+                const hex = m.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+                return { hex, alpha: m.length > 3 ? m[3] : 1 };
+            };
+            const opacityOf = el => {
+                let o = 1;
+                for (; el && el !== slideEl.parentElement; el = el.parentElement) o *= parseFloat(getComputedStyle(el).opacity);
+                return o;
+            };
+            const boxes = [];
+            slideEl.querySelectorAll('h1, p, div.cormorant').forEach(el => {
+                const box = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                const origin = slideEl.getBoundingClientRect();
+                const runs = [];
+                const walk = node => {
+                    for (const n of node.childNodes) {
+                        if (n.nodeType === 3) {
+                            let text = n.textContent.replace(/\s+/g, ' ');
+                            if (!text.trim()) continue;
+                            const ncs = getComputedStyle(n.parentElement);
+                            if (ncs.textTransform === 'uppercase') text = text.toUpperCase();
+                            const c = parse(ncs.color);
+                            const o = {
+                                fontFace: ncs.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+                                fontSize: parseFloat(ncs.fontSize) * PT,
+                                italic: ncs.fontStyle === 'italic',
+                                color: c.hex,
+                                transparency: Math.round((1 - c.alpha * opacityOf(n.parentElement)) * 100)
+                            };
+                            const ls = parseFloat(ncs.letterSpacing);
+                            if (ls > 0) o.charSpacing = ls * PT;
+                            runs.push({ text: text.trim(), options: o });
+                        } else if (n.nodeName === 'BR') {
+                            if (runs.length) runs[runs.length - 1].options.breakLine = true;
+                        } else if (n.nodeType === 1) walk(n);
+                    }
+                };
+                walk(el);
+                if (!runs.length) return;
+                delete runs[runs.length - 1].options.breakLine;
+                const lh = parseFloat(cs.lineHeight);
+                const align = cs.textAlign === 'center' ? 'center' : cs.textAlign === 'right' ? 'right' : 'left';
+                // Give left/auto-width boxes some slack, since PowerPoint text is a little wider.
+                const slack = align === 'left' ? box.width * 0.15 : 0;
+                boxes.push({
+                    runs,
+                    shadow: cs.textShadow !== 'none',
+                    opts: {
+                        x: (box.left - origin.left) / IN,
+                        y: (box.top - origin.top) / IN,
+                        w: (box.width + slack) / IN,
+                        h: box.height / IN,
+                        align, valign: 'top', margin: 0, wrap: false,
+                        lineSpacing: lh * PT
+                    }
+                });
+            });
+            host.remove();
+            return boxes;
+        }
+
+        // 16:9 PowerPoint slide: the picture layer (photo, gradients, logo) without
+        // text, plus the text as separate editable text boxes on top.
         exportButton('download-ppt', async canvas => {
             const pptx = new PptxGenJS();
             pptx.layout = 'LAYOUT_WIDE'; // 13.33in x 7.5in
             const slide = pptx.addSlide();
-            slide.addImage({ data: canvas.toDataURL('image/png'), x: 0, y: 0, w: 13.333, h: 7.5 });
+            slide.addImage({ data: canvas.toDataURL('image/jpeg', 0.93), x: 0, y: 0, w: 13.333, h: 7.5 });
+            for (const b of extractTextBoxes(SLIDES[current])) {
+                const opts = { ...b.opts };
+                if (b.shadow) opts.shadow = { type: 'outer', color: '000000', blur: 8, offset: 2, angle: 90, opacity: 0.6 };
+                slide.addText(b.runs, opts);
+            }
             await pptx.writeFile({ fileName: `slide-${labelOf(current)}.pptx` });
-        });
+        }, { hideText: true });
 
         const wanted = decodeURIComponent(location.hash.slice(1)).toLowerCase();
         const startIndex = SLIDES.findIndex((_, i) => labelOf(i).toLowerCase() === wanted);
