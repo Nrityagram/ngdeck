@@ -225,7 +225,7 @@
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');${s.bgSize ? `background-size:${s.bgSize};` : ''}${s.bgPosition ? `background-position:${s.bgPosition};` : ''}"></div>
                 <h1 class="playfair" style="position:absolute;left:128px;top:327px;margin:0;font-weight:400;font-style:italic;font-size:90px;line-height:99px;letter-spacing:.02em;white-space:nowrap;color:rgba(246,238,220,.88);">${lines(s.title)}</h1>
                 <div style="position:absolute;left:128px;top:676px;width:568px;height:1px;background:rgba(255,255,255,.22);"></div>
-                <p class="cormorant" style="position:absolute;left:128px;top:701px;margin:0;font-weight:400;font-size:38px;line-height:44px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:rgba(246,238,220,.8);">${esc(s.eyebrow)}</p>
+                <p class="cormorant" style="position:absolute;left:128px;top:701px;margin:0;font-weight:400;font-size:40px;line-height:44px;letter-spacing:.12em;text-transform:capitalize;white-space:nowrap;color:rgba(246,238,220,.8);">${esc(s.eyebrow)}</p>
             </div>`;
             if (s.layout === 'diptych') return `
             <div class="slide ivory">
@@ -236,7 +236,7 @@
                 <h1 class="playfair" style="position:absolute;top:47px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;white-space:nowrap;${s.textShadow ? 'text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.35);' : ''}">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
                 <div class="cormorant" style="position:absolute;top:268px;left:0;right:0;text-align:center;font-weight:400;font-size:54px;line-height:67px;letter-spacing:.08em;white-space:nowrap;${s.textShadow ? 'text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.35);' : ''}">${s.lines.map((l, i) => i >= (s.italicFrom ?? Infinity) ? `<span style="font-style:italic;">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'sidebar') return `
@@ -250,7 +250,7 @@
                 <div style="position:absolute;left:618px;top:0;width:644px;height:1080px;background:#a11301;">
                     <h1 class="playfair" style="position:absolute;left:0;right:0;top:100px;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;white-space:nowrap;">${esc(s.title)}</h1>
                     <div class="cormorant" style="position:absolute;left:0;right:0;top:253px;text-align:center;font-weight:400;font-size:42px;line-height:59px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:50px;"></span>${s.lines2.map(l => esc(l)).join('<br>')}</div>
-                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:56px;margin:0;text-align:center;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:56px;margin:0;text-align:center;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.85;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'blocks') return `
@@ -266,7 +266,7 @@
                     <div class="cormorant" style="position:absolute;left:57px;top:237px;font-weight:400;font-size:40px;line-height:52px;letter-spacing:.06em;white-space:nowrap;">${s.lines2.map(l => esc(l)).join('<br>')}</div>
                 </div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'mosaic') return `
@@ -285,7 +285,7 @@
                 </div>
                 <div style="position:absolute;left:645px;top:570px;width:630px;height:510px;background:#a11301;color:#F6EEDC;">
                     <div class="cormorant" style="position:absolute;top:44px;left:0;right:0;text-align:center;font-weight:500;font-size:40px;line-height:55px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map(l => esc(l)).join('<br>')}<br><span style="display:block;height:12px;"></span><span style="font-style:italic;">${s.lines2.map(l => esc(l)).join('<br>')}</span></div>
-                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font-weight:500;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.85;">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="position:absolute;left:0;right:0;bottom:28px;margin:0;text-align:center;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.85;">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'triptych') return `
@@ -295,7 +295,7 @@
                 <h1 class="playfair" style="position:absolute;top:45px;left:630px;width:660px;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:78px;white-space:nowrap;">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
                 <div class="cormorant" style="position:absolute;top:255px;left:630px;width:660px;text-align:center;font-weight:400;font-size:42px;line-height:58px;letter-spacing:.06em;white-space:nowrap;">${s.lines.map((l, i) => i >= (s.italicFrom ?? Infinity) ? `<span style="font-style:italic;">${esc(l)}</span>` : esc(l)).join('<br>')}</div>
                 <div style="position:absolute;left:630px;width:660px;bottom:28px;display:flex;flex-direction:column;align-items:center;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'heading') return `
@@ -307,7 +307,7 @@
                 <h1 class="playfair" style="position:absolute;top:47px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;white-space:nowrap;${s.textShadow ? 'text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.35);' : ''}">${esc(s.title)}</h1>
                 <div class="cormorant" style="position:absolute;top:175px;left:0;right:0;text-align:center;font-weight:400;${s.linesItalic ? 'font-style:italic;' : ''}font-size:54px;line-height:67px;letter-spacing:.08em;white-space:nowrap;${s.textShadow ? 'text-shadow:0 2px 16px rgba(0,0,0,.6),0 0 3px rgba(0,0,0,.35);' : ''}">${s.lines.map(l => esc(l)).join('<br>')}</div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'ecology') return `
@@ -316,10 +316,10 @@
                 <div style="position:absolute;inset:0;background:rgba(0,0,0,.38);"></div>
                 <p class="playfair" style="position:absolute;top:47px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:76px;line-height:83px;letter-spacing:.02em;white-space:nowrap;">${esc(s.kicker)}</p>
                 <h1 class="playfair" style="position:absolute;top:170px;left:0;right:0;margin:0;text-align:center;font-weight:400;font-size:64px;line-height:71px;color:rgba(246,238,220,.88);">${esc(s.title)}<br><span style="font-style:italic;">${esc(s.titleItalic)}</span></h1>
-                <div style="position:absolute;top:362px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
-                <div class="cormorant" style="position:absolute;top:411px;left:0;right:0;text-align:center;font-weight:400;font-size:44px;line-height:62px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
+                <div style="position:absolute;top:329px;left:50%;margin-left:-60px;width:120px;height:1px;background:rgba(255,255,255,.5);"></div>
+                <div class="cormorant" style="position:absolute;top:350px;left:0;right:0;text-align:center;font-weight:400;font-size:64px;line-height:72px;letter-spacing:.08em;">${[...s.lines, s.closing].map(l => esc(l)).join('<br>')}<br><span style="font-style:italic;">${esc(s.closingItalic)}</span></div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
             if (s.layout === 'verse') return `
@@ -337,7 +337,7 @@
                 <div class="slide-bg" style="background-image:url('${esc(s.image)}');background-size:2128px 1596px;background-position:138px -398px;"></div>
                 <div style="position:absolute;left:0;top:0;bottom:0;width:320px;background:linear-gradient(to right,#050505 0,#050505 138px,rgba(5,5,5,0) 100%);"></div>
                 <img src="${esc(s.logo)}" alt="Nrityagram" style="position:absolute;left:149px;top:347px;width:438px;height:312px;" />
-                <p class="cormorant" style="position:absolute;left:199px;width:438px;top:690px;margin:0;text-align:left;font-weight:400;font-size:40px;line-height:46px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;">${esc(s.eyebrow)}</p>
+                <p class="cormorant" style="position:absolute;left:199px;width:438px;top:690px;margin:0;text-align:left;font-weight:400;font-size:40px;line-height:46px;letter-spacing:.2em;text-transform:capitalize;white-space:nowrap;">${esc(s.eyebrow)}</p>
             </div>`;
             if (s.layout === 'statement') return `
             <div class="slide ivory">
@@ -356,7 +356,7 @@
                     <p class="cormorant" style="margin:28px 0 0;font-weight:400;font-style:italic;font-size:54px;line-height:1.35;opacity:.9;">${lines(s.subtitle)}</p>
                 </div>
                 <div style="position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;align-items:center;gap:16px;">
-                    <p class="cormorant" style="margin:0;font-style:italic;font-size:30px;letter-spacing:.4em;text-transform:uppercase;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
+                    <p class="cormorant" style="margin:0;font-weight:600;font-style:italic;font-size:40px;letter-spacing:.1em;text-transform:capitalize;opacity:.75;text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.55);">${esc(s.eyebrow)}</p>
                 </div>
             </div>`;
         }
@@ -552,6 +552,7 @@
                             if (!text.trim()) continue;
                             const ncs = getComputedStyle(n.parentElement);
                             if (ncs.textTransform === 'uppercase') text = text.toUpperCase();
+                            else if (ncs.textTransform === 'capitalize') text = text.replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
                             const c = parse(ncs.color);
                             const o = {
                                 fontFace: ncs.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
